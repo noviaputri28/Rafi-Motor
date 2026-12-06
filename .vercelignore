@@ -1,0 +1,17 @@
+.git
+.github
+.idea
+.vscode
+.phpunit.cache
+.phpunit.result.cache
+node_modules
+vendor
+tests
+.env
+.env.*
+storage
+bootstrap/cache/*.php
+public/storage
+public/hot
+npm-debug.log
+yarn-error.log

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="650" cy="90" r="140" fill="#ffffff" opacity="0.08"/>
+  <text x="60" y="250" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="46" font-weight="700">Honda PCX 160</text>
+  <text x="60" y="310" fill="#bfdbfe" font-family="Segoe UI, Arial, sans-serif" font-size="30">DK 2006 RM</text>
+  <text x="60" y="420" fill="#93c5fd" font-family="Segoe UI, Arial, sans-serif" font-size="22">Rafi Motor - Axima ERP</text>
+</svg>
