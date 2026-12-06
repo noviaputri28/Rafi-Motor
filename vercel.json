@@ -15,7 +15,7 @@
         { "src": "/", "dest": "/api/index.php" },
         { "src": "/index\\.php", "dest": "/api/index.php" },
         { "src": "/\\.htaccess", "dest": "/api/index.php" },
-        { "src": "/storage/(.*)", "dest": "/api/index.php" },
+        { "src": "/media/(.*)", "dest": "/api/index.php" },
         { "handle": "filesystem" },
         { "src": "/(.*)", "dest": "/api/index.php" }
     ]

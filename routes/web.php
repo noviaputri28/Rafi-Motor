@@ -13,7 +13,7 @@ use App\Livewire\Reports;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
-Route::get('/storage/{path}', function (string $path) {
+Route::get('/media/{path}', function (string $path) {
     abort_if(str_contains($path, '..'), 404);
     abort_unless(Storage::disk('public')->exists($path), 404);
 
@@ -26,7 +26,21 @@ Route::get('/build/{path}', function (string $path) {
 
     abort_unless($root && $file && str_starts_with($file, $root.DIRECTORY_SEPARATOR), 404);
 
-    return response()->file($file);
+    $mime = match (strtolower(pathinfo($file, PATHINFO_EXTENSION))) {
+        'css' => 'text/css; charset=utf-8',
+        'js', 'mjs' => 'application/javascript; charset=utf-8',
+        'json', 'map' => 'application/json; charset=utf-8',
+        'svg' => 'image/svg+xml',
+        'png' => 'image/png',
+        'jpg', 'jpeg' => 'image/jpeg',
+        'gif' => 'image/gif',
+        'webp' => 'image/webp',
+        'woff' => 'font/woff',
+        'woff2' => 'font/woff2',
+        default => 'application/octet-stream',
+    };
+
+    return response()->file($file, ['Content-Type' => $mime]);
 })->where('path', '.*');
 
 Route::get('/', function () {
