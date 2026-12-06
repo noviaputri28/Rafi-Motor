@@ -1,10 +1,7 @@
 <?php
 
-use FilesystemIterator;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
-use RecursiveDirectoryIterator;
-use RecursiveIteratorIterator;
 
 define('LARAVEL_START', microtime(true));
 
@@ -36,6 +33,11 @@ if ($onVercel) {
         'FILESYSTEM_DISK' => 'local',
         'MAIL_MAILER' => 'log',
         'BROADCAST_CONNECTION' => 'log',
+        'APP_PACKAGES_CACHE' => $storagePath.'/bootstrap-cache/packages.php',
+        'APP_SERVICES_CACHE' => $storagePath.'/bootstrap-cache/services.php',
+        'APP_CONFIG_CACHE' => $storagePath.'/bootstrap-cache/config.php',
+        'APP_ROUTES_CACHE' => $storagePath.'/bootstrap-cache/routes-v7.php',
+        'APP_EVENTS_CACHE' => $storagePath.'/bootstrap-cache/events.php',
     ];
 
     foreach ($defaults as $name => $value) {
@@ -68,6 +70,7 @@ if ($onVercel) {
     foreach ([
         'app/private',
         'app/public',
+        'bootstrap-cache',
         'framework/cache/data',
         'framework/sessions',
         'framework/views',
