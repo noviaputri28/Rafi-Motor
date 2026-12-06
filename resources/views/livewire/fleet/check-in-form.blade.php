@@ -1,11 +1,11 @@
 <div>
-    <x-page-heading title="Check-In {{ $checkOut->check_out_number }}" subtitle="Pemeriksaan kendaraan yang dikembalikan customer.">
+    <x-page-heading title="Check-In {{ $checkOut->check_out_number }}" subtitle="Pemeriksaan kondisi kendaraan yang dikembalikan customer.">
         <x-slot:actions>
             <a href="{{ route('fleet.checkins.index') }}" class="btn btn-secondary">Kembali</a>
         </x-slot:actions>
     </x-page-heading>
 
-    <x-form-errors class="mb-4" />
+    <x-form-errors class="mb-5" />
 
     @if (! $isEligible)
         <div class="alert-warning">Check-In hanya dapat dilakukan untuk Check-Out yang sudah diposting.</div>
@@ -15,7 +15,7 @@
         <form wire:submit="post" class="grid gap-6 xl:grid-cols-3">
             <div class="space-y-6 xl:col-span-2">
                 <div class="card">
-                    <div class="card-header"><h2 class="font-semibold text-slate-900">Data Pengembalian</h2></div>
+                    <div class="card-header"><h2 class="font-bold text-slate-900">Data Pengembalian</h2></div>
                     <div class="card-body grid gap-4 sm:grid-cols-2">
                         <div>
                             <x-input-label for="return-date" value="Tanggal Kembali" />
@@ -24,26 +24,26 @@
                         </div>
                         <div>
                             <x-input-label value="Customer" />
-                            <p class="input bg-slate-50">{{ $checkOut->reservation->customer->name }} — {{ $checkOut->reservation->customer->phone }}</p>
+                            <p class="input bg-slate-50 font-medium text-slate-700">{{ $checkOut->reservation->customer->name }} — {{ $checkOut->reservation->customer->phone }}</p>
                         </div>
                         <div class="sm:col-span-2">
                             <x-input-label for="checkin-notes" value="Catatan" />
-                            <textarea id="checkin-notes" rows="2" class="input" wire:model="notes"></textarea>
+                            <textarea id="checkin-notes" rows="2" class="input" wire:model="notes" placeholder="Catatan pengembalian…"></textarea>
                         </div>
                     </div>
                 </div>
 
                 @foreach ($checkOut->items as $item)
                     @continue(! isset($items[$item->id]))
-                    <div class="card">
-                        <div class="card-header">
+                    <div class="card overflow-hidden">
+                        <div class="card-header bg-slate-50/70">
                             <div>
-                                <h2 class="font-semibold text-slate-900">{{ $item->vehicle->name }}</h2>
-                                <p class="text-xs text-slate-500">{{ $item->vehicle->plate_number }}</p>
+                                <h2 class="font-bold text-slate-900">{{ $item->vehicle->name }}</h2>
+                                <p class="font-mono text-xs text-slate-500">{{ $item->vehicle->plate_number }}</p>
                             </div>
-                            <label class="flex items-center gap-2 text-sm font-medium text-slate-700">
-                                <input type="checkbox" wire:model="items.{{ $item->id }}.selected" class="rounded border-slate-300 text-slate-900 focus:ring-slate-400">
-                                Kembalikan
+                            <label class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-indigo-200 bg-white px-3 py-1.5 text-sm font-semibold text-indigo-700 shadow-2xs select-none">
+                                <input type="checkbox" wire:model="items.{{ $item->id }}.selected" class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                                <span>Kembalikan Unit</span>
                             </label>
                         </div>
                         <div class="card-body grid gap-4 sm:grid-cols-2">
@@ -87,27 +87,31 @@
                             </div>
                             <div class="sm:col-span-2">
                                 <x-input-label value="Catatan Kondisi" />
-                                <x-text-input wire:model="items.{{ $item->id }}.condition_notes" />
+                                <x-text-input wire:model="items.{{ $item->id }}.condition_notes" placeholder="Catatan hasil inspeksi…" />
                             </div>
                         </div>
                     </div>
                 @endforeach
                 @error('items') <div class="alert-error">{{ $message }}</div> @enderror
 
-                <div class="flex gap-2">
+                <div class="flex gap-2.5">
                     <x-primary-button>Posting Check-In</x-primary-button>
                     <a href="{{ route('fleet.checkins.index') }}" class="btn btn-secondary">Batal</a>
                 </div>
             </div>
 
             <div class="xl:col-span-1">
-                <div class="card sticky top-6">
-                    <div class="card-header"><h2 class="font-semibold text-slate-900">Ringkasan</h2></div>
-                    <div class="card-body space-y-2 text-sm">
-                        <div class="flex justify-between"><span class="text-slate-500">Customer</span><span class="font-semibold">{{ $checkOut->reservation->customer->name }}</span></div>
-                        <div class="flex justify-between"><span class="text-slate-500">Check-Out</span><span class="font-semibold">{{ $checkOut->check_out_number }}</span></div>
-                        <div class="flex justify-between"><span class="text-slate-500">Kendaraan</span><span class="font-semibold">{{ count($items) }} unit</span></div>
-                        <p class="pt-2 text-xs text-slate-500">Invoice draft dibuat otomatis setelah check-in diposting.</p>
+                <div class="card sticky top-20 overflow-hidden">
+                    <div class="bg-gradient-to-r from-slate-900 to-indigo-950 px-5 py-4 text-white">
+                        <h2 class="font-bold">Ringkasan Check-In</h2>
+                    </div>
+                    <div class="card-body space-y-3 text-sm">
+                        <div class="flex justify-between"><span class="text-slate-500">Customer</span><span class="font-semibold text-slate-900">{{ $checkOut->reservation->customer->name }}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Check-Out</span><span class="font-mono text-xs font-semibold text-slate-800">{{ $checkOut->check_out_number }}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">Kendaraan</span><span class="font-semibold text-slate-900 tabular-nums">{{ count($items) }} unit</span></div>
+                        <div class="rounded-xl bg-sky-50 p-3 text-xs text-sky-800">
+                            Invoice draft dibuat otomatis setelah check-in diposting.
+                        </div>
                     </div>
                 </div>
             </div>

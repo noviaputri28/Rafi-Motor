@@ -1,17 +1,20 @@
 <div>
-    <x-page-heading title="Kategori Kendaraan" subtitle="Kelompokkan kendaraan berdasarkan jenis.">
+    <x-page-heading title="Kategori Kendaraan" subtitle="Kelompokkan armada kendaraan berdasarkan jenisnya.">
         <x-slot:actions>
-            <x-primary-button wire:click="create">Tambah Kategori</x-primary-button>
+            <x-primary-button wire:click="create">
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                <span>Tambah Kategori</span>
+            </x-primary-button>
         </x-slot:actions>
     </x-page-heading>
 
-    <x-form-errors class="mb-4" />
+    <x-form-errors class="mb-5" />
 
     @if ($showForm)
-        <div class="card mb-6">
-            <div class="card-header">
-                <h2 class="font-semibold text-slate-900">{{ $editingId ? 'Edit Kategori' : 'Kategori Baru' }}</h2>
-                <button type="button" wire:click="resetForm" class="text-sm text-slate-500 hover:text-slate-800">Tutup</button>
+        <div class="card mb-6 overflow-hidden">
+            <div class="card-header bg-slate-50/70">
+                <h2 class="font-bold text-slate-900">{{ $editingId ? 'Edit Kategori' : 'Kategori Baru' }}</h2>
+                <button type="button" wire:click="resetForm" class="btn btn-secondary btn-sm">Tutup</button>
             </div>
             <form wire:submit="save" class="card-body grid gap-4 sm:grid-cols-3">
                 <div>
@@ -28,7 +31,7 @@
                     <x-input-label for="category-description" value="Deskripsi" />
                     <x-text-input id="category-description" wire:model="description" />
                 </div>
-                <div class="flex items-end gap-2 sm:col-span-3">
+                <div class="flex items-end gap-2.5 sm:col-span-3">
                     <x-primary-button>Simpan</x-primary-button>
                     <x-secondary-button wire:click="resetForm">Batal</x-secondary-button>
                 </div>
@@ -36,35 +39,37 @@
         </div>
     @endif
 
-    <div class="card overflow-x-auto">
-        <table class="table">
-            <thead class="bg-slate-50">
-                <tr>
-                    <th class="th">Kode</th>
-                    <th class="th">Nama</th>
-                    <th class="th">Deskripsi</th>
-                    <th class="th">Jumlah Kendaraan</th>
-                    <th class="th text-right">Aksi</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-100 bg-white">
-                @forelse ($categories as $category)
+    <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="table">
+                <thead>
                     <tr>
-                        <td class="td font-mono text-xs font-semibold">{{ $category->code }}</td>
-                        <td class="td font-medium text-slate-900">{{ $category->name }}</td>
-                        <td class="td">{{ $category->description ?? '-' }}</td>
-                        <td class="td">{{ $category->vehicles_count }}</td>
-                        <td class="td">
-                            <div class="flex justify-end gap-2">
-                                <button type="button" wire:click="edit({{ $category->id }})" class="btn btn-secondary btn-sm">Edit</button>
-                                <button type="button" wire:click="delete({{ $category->id }})" wire:confirm="Hapus kategori ini?" class="btn btn-danger btn-sm">Hapus</button>
-                            </div>
-                        </td>
+                        <th class="th">Kode</th>
+                        <th class="th">Nama</th>
+                        <th class="th">Deskripsi</th>
+                        <th class="th">Jumlah Kendaraan</th>
+                        <th class="th text-right">Aksi</th>
                     </tr>
-                @empty
-                    <tr><td colspan="5" class="td text-center text-slate-500">Belum ada kategori.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white">
+                    @forelse ($categories as $category)
+                        <tr class="transition-colors hover:bg-slate-50/80">
+                            <td class="td"><span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-bold text-slate-800">{{ $category->code }}</span></td>
+                            <td class="td font-semibold text-slate-900">{{ $category->name }}</td>
+                            <td class="td text-slate-600">{{ $category->description ?? '-' }}</td>
+                            <td class="td"><span class="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-bold text-indigo-700 tabular-nums">{{ $category->vehicles_count }}</span></td>
+                            <td class="td">
+                                <div class="flex justify-end gap-1.5">
+                                    <button type="button" wire:click="edit({{ $category->id }})" class="btn btn-secondary btn-sm">Edit</button>
+                                    <button type="button" wire:click="delete({{ $category->id }})" wire:confirm="Hapus kategori ini?" class="btn btn-danger btn-sm">Hapus</button>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="5" class="td py-10 text-center text-slate-500">Belum ada kategori.</td></tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
